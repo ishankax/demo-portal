@@ -1,0 +1,46 @@
+{
+  "title": "Eudora demos",
+  "intro": "Try Eudora Technology software before you buy. Every demo is a private copy for you, with sample data, and nothing you do is sent anywhere.",
+  "contact": "",
+  "demos": [
+    {
+      "id": "pos",
+      "name": "Eudora POS",
+      "tagline": "Point of sale, stock and shop system for Sri Lankan shops. Works offline on a Windows PC, on Android and on your own website.",
+      "status": "demo",
+      "start": "https://pos-demo.eudora.lk/demo/start",
+      "features": ["Fast billing with barcodes, cash, card and credit", "Stock, goods received and supplier accounts", "Customers, loyalty and promotions", "Online shop sync, reports and analytics"],
+      "price": "From Rs 2,990 a month. 14-day free trial.",
+      "downloads": [
+        {"label": "Windows till (14-day trial)", "href": "https://pos-demo.eudora.lk/download/EudoraPOS.exe"},
+        {"label": "Android app (APK)", "href": "https://pos-demo.eudora.lk/download/EudoraPOS.apk"}
+      ]
+    },
+    {
+      "id": "exams",
+      "name": "Eudora Exam Prep",
+      "tagline": "Certification practice rounds with grading and flashcards.",
+      "status": "live",
+      "open": "https://exams.eudora.lk/"
+    },
+    {
+      "id": "toolbox",
+      "name": "ToolBox",
+      "tagline": "Free everyday tools in one installable web app.",
+      "status": "live",
+      "open": "https://722999915.xyz/"
+    },
+    {
+      "id": "maildesk",
+      "name": "Maildesk",
+      "tagline": "One AI email desk for all your business mailboxes.",
+      "status": "coming_soon"
+    },
+    {
+      "id": "eudora-pro",
+      "name": "Eudora Pro theme and Builder",
+      "tagline": "WordPress and WooCommerce theme with a page builder for shops.",
+      "status": "coming_soon"
+    }
+  ]
+}

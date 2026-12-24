@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eudora demos - try Eudora Technology software</title>
+<meta name="description" content="Try Eudora POS and other Eudora Technology software online. Each demo is a private copy with sample data.">
+<link rel="icon" href="/favicon.png">
+<style>
+:root { --brand: #1a06ab; --brand-d: #120575; --accent: #0a7c85; --ink: #16153a; --text: #2b2a4a; --muted: #5b5c7c; --line: #e3e4f0; --bg: #f5f6fc; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--text); background: var(--bg); line-height: 1.5; }
+header { background: linear-gradient(135deg, var(--brand-d), var(--brand)); color: #fff; padding: 28px 20px 40px; }
+.wrap { max-width: 1080px; margin: 0 auto; }
+header img { height: 48px; }
+header h1 { margin: 22px 0 6px; font-size: clamp(26px, 4vw, 38px); color: #fff; }
+header p { margin: 0; max-width: 720px; opacity: .92; font-size: 17px; }
+.note { margin: -20px auto 20px; max-width: 1080px; background: #fff4d6; border: 1px solid #ecd9a0; color: #5a4300; padding: 12px 16px; border-radius: 10px; }
+main { padding: 24px 20px 48px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; }
+.card { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 6px 24px rgba(26, 6, 171, .06); }
+.card.main { grid-column: 1 / -1; }
+.card h2 { margin: 0; font-size: 22px; color: var(--ink); }
+.tag { display: inline-block; font-size: 12px; font-weight: 600; padding: 2px 10px; border-radius: 99px; background: #e8f7f8; color: var(--accent); width: fit-content; }
+.tag.soon { background: #eef0f6; color: var(--muted); }
+.card ul { margin: 0; padding-left: 20px; }
+.price { font-weight: 600; color: var(--ink); }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; padding-top: 6px; }
+.btn { display: inline-block; text-decoration: none; padding: 10px 16px; border-radius: 10px; border: 1px solid var(--line); color: var(--brand); font-weight: 600; background: #fff; }
+.btn.pri { background: var(--brand); border-color: var(--brand); color: #fff; }
+.btn:hover { filter: brightness(1.08); }
+.muted { color: var(--muted); font-size: 14px; }
+footer { text-align: center; padding: 20px; font-size: 13px; color: var(--muted); }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <img src="/logo.png" alt="Eudora Technology">
+  <h1 id="title">Eudora demos</h1>
+  <p id="intro">Try Eudora Technology software before you buy.</p>
+</div></header>
+<div id="note" class="note" hidden></div>
+<main class="wrap"><div id="grid" class="grid"></div></main>
+<footer>Eudora Technology. Created by Ishanka Anuradha. Demo copies are deleted when you sign out, 1 hour after you start, or after 15 minutes without use.</footer>
+<script>
+(function () {
+  var ended = { signout: "You signed out, so your demo copy was deleted. Start again any time.",
+    time: "Your demo hour is over, so your demo copy was deleted. Start again any time.",
+    idle: "Your demo was closed after 15 minutes without use. Start again any time." };
+  var q = new URLSearchParams(location.search);
+  var note = document.getElementById("note");
+  if (ended[q.get("ended")]) { note.textContent = ended[q.get("ended")]; note.hidden = false; }
+  function el(tag, attrs, kids) {
+    var e = document.createElement(tag);
+    Object.keys(attrs || {}).forEach(function (k) { if (attrs[k] != null) e.setAttribute(k, attrs[k]); });
+    (kids || []).forEach(function (k) { if (k != null) e.append(k.nodeType ? k : document.createTextNode(String(k))); });
+    return e;
+  }
+  function card(d, first) {
+    var tag = d.status === "demo" ? el("span", { class: "tag" }, ["Live demo"]) : d.status === "live" ? el("span", { class: "tag" }, ["Live"]) : el("span", { class: "tag soon" }, ["Demo coming soon"]);
+    var actions = el("div", { class: "actions" });
+    if (d.start) actions.append(el("a", { class: "btn pri", href: d.start }, ["Start the demo"]));
+    if (d.open) actions.append(el("a", { class: "btn pri", href: d.open, rel: "noopener" }, ["Open"]));
+    (d.downloads || []).forEach(function (x) { actions.append(el("a", { class: "btn", href: x.href }, [x.label])); });
+    return el("section", { class: "card" + (first ? " main" : ""), id: d.id }, [
+      tag, el("h2", {}, [d.name]), el("p", {}, [d.tagline]),
+      d.features ? el("ul", {}, d.features.map(function (f) { return el("li", {}, [f]); })) : null,
+      d.price ? el("p", { class: "price" }, [d.price]) : null,
+      actions.childNodes.length ? actions : null]);
+  }
+  fetch("/demos.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (cfg) {
+    document.getElementById("title").textContent = cfg.title;
+    document.getElementById("intro").textContent = cfg.intro;
+    var grid = document.getElementById("grid");
+    cfg.demos.forEach(function (d, i) { grid.append(card(d, i === 0)); });
+    if (cfg.contact) document.querySelector("footer").prepend(el("p", {}, [el("a", { href: cfg.contact }, ["Contact Eudora Technology"])]));
+  }).catch(function () {
+    document.getElementById("grid").textContent = "The demo list could not be loaded. Please reload the page.";
+  });
+})();
+</script>
+</body>
+</html>
